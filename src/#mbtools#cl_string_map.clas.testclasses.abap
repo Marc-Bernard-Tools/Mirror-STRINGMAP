@@ -579,11 +579,21 @@ CLASS ltcl_string_map IMPLEMENTATION.
       exp = 'bvalue'
       act = lo_cut->get( 'b' ) ).
 
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'A' ) ).
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'a' ) ).
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'B' ) ).
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'b' ) ).
-    cl_abap_unit_assert=>assert_false( lo_cut->has( 'c' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'A' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'a' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'B' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'b' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_false
+      act = lo_cut->has( 'c' ) ).
 
     APPEND 'A' TO lt_exp_keys.
     APPEND 'B' TO lt_exp_keys.
@@ -622,7 +632,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
     lo_cut = /mbtools/cl_string_map=>create(
       iv_from             = lo_src
       iv_case_insensitive = abap_true ).
-
 
     APPEND 'A' TO lt_exp_keys.
     APPEND 'B' TO lt_exp_keys.
@@ -901,7 +910,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
       act = lt_char_act
       exp = lt_char_exp ).
 
-
     TRY.
         lo_cut->to_entries( CHANGING ct_entries = lt_bad1 ).
         cl_abap_unit_assert=>fail( ).
@@ -911,7 +919,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
         exp = '*number*' ).
     ENDTRY.
 
-
     TRY.
         lo_cut->to_entries( CHANGING ct_entries = lt_bad2 ).
         cl_abap_unit_assert=>fail( ).
@@ -920,7 +927,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
         act = lx->get_text( )
         exp = '*type*' ).
     ENDTRY.
-
 
     TRY.
         lo_cut->to_entries( CHANGING ct_entries = lt_bad3 ).
@@ -980,7 +986,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       exp = 2
       act = lo_cut->size( ) ).
-
 
     lt_entries = lo_cut->mt_entries.
     SORT lt_entries BY k v.
