@@ -60,8 +60,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'Incorrect input for string_map=>create, typekind I'
-        act = lx_e->get_text( ) ).
+          exp = 'Incorrect input for string_map=>create, typekind I'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -69,8 +69,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'Incorrect string map instance to copy from'
-        act = lx_e->get_text( ) ).
+          exp = 'Incorrect string map instance to copy from'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     " From obj
@@ -136,24 +136,24 @@ CLASS ltcl_string_map IMPLEMENTATION.
 
     TRY.
         lo_cut->set(
-        iv_key = 'A'
-        iv_val = '2' ).
+          iv_key = 'A'
+          iv_val = '2' ).
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
         lo_cut->set(
-        iv_key = 'B'
-        iv_val = '2' ).
+          iv_key = 'B'
+          iv_val = '2' ).
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -161,8 +161,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -170,8 +170,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -182,8 +182,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -191,8 +191,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -200,8 +200,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -209,8 +209,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'String map is read only'
-        act = lx_e->get_text( ) ).
+          exp = 'String map is read only'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
   ENDMETHOD.
@@ -468,8 +468,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'Component Z not found in target'
-        act = lx_e->get_text( ) ).
+          exp = 'Component Z not found in target'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     lo_struc = lo_cut->strict( abap_false ).
@@ -493,8 +493,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'Only structures supported'
-        act = lx_e->get_text( ) ).
+          exp = 'Only structures supported'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
     TRY.
@@ -502,8 +502,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         cl_abap_unit_assert=>fail( ).
       CATCH cx_root INTO lx_e.
         cl_abap_unit_assert=>assert_equals(
-        exp = 'Only structures supported'
-        act = lx_e->get_text( ) ).
+          exp = 'Only structures supported'
+          act = lx_e->get_text( ) ).
     ENDTRY.
 
   ENDMETHOD.
@@ -579,11 +579,21 @@ CLASS ltcl_string_map IMPLEMENTATION.
       exp = 'bvalue'
       act = lo_cut->get( 'b' ) ).
 
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'A' ) ).
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'a' ) ).
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'B' ) ).
-    cl_abap_unit_assert=>assert_true( lo_cut->has( 'b' ) ).
-    cl_abap_unit_assert=>assert_false( lo_cut->has( 'c' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'A' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'a' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'B' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_true
+      act = lo_cut->has( 'b' ) ).
+    cl_abap_unit_assert=>assert_equals(
+      exp = abap_false
+      act = lo_cut->has( 'c' ) ).
 
     APPEND 'A' TO lt_exp_keys.
     APPEND 'B' TO lt_exp_keys.
@@ -622,7 +632,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
     lo_cut = /mbtools/cl_string_map=>create(
       iv_from             = lo_src
       iv_case_insensitive = abap_true ).
-
 
     APPEND 'A' TO lt_exp_keys.
     APPEND 'B' TO lt_exp_keys.
@@ -701,8 +710,8 @@ CLASS ltcl_string_map IMPLEMENTATION.
         lo_cut->from_string( `x=y,  ` ).
       CATCH lcx_error INTO lx_e.
         cl_abap_unit_assert=>assert_char_cp(
-        act = lx_e->get_text( )
-        exp = 'Empty key*' ).
+          act = lx_e->get_text( )
+          exp = 'Empty key*' ).
     ENDTRY.
 
   ENDMETHOD.
@@ -901,34 +910,31 @@ CLASS ltcl_string_map IMPLEMENTATION.
       act = lt_char_act
       exp = lt_char_exp ).
 
-
     TRY.
         lo_cut->to_entries( CHANGING ct_entries = lt_bad1 ).
         cl_abap_unit_assert=>fail( ).
       CATCH lcx_error INTO lx.
         cl_abap_unit_assert=>assert_char_cp(
-        act = lx->get_text( )
-        exp = '*number*' ).
+          act = lx->get_text( )
+          exp = '*number*' ).
     ENDTRY.
-
 
     TRY.
         lo_cut->to_entries( CHANGING ct_entries = lt_bad2 ).
         cl_abap_unit_assert=>fail( ).
       CATCH lcx_error INTO lx.
         cl_abap_unit_assert=>assert_char_cp(
-        act = lx->get_text( )
-        exp = '*type*' ).
+          act = lx->get_text( )
+          exp = '*type*' ).
     ENDTRY.
-
 
     TRY.
         lo_cut->to_entries( CHANGING ct_entries = lt_bad3 ).
         cl_abap_unit_assert=>fail( ).
       CATCH lcx_error INTO lx.
         cl_abap_unit_assert=>assert_char_cp(
-        act = lx->get_text( )
-        exp = '*table line*' ).
+          act = lx->get_text( )
+          exp = '*table line*' ).
     ENDTRY.
 
   ENDMETHOD.
@@ -980,7 +986,6 @@ CLASS ltcl_string_map IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       exp = 2
       act = lo_cut->size( ) ).
-
 
     lt_entries = lo_cut->mt_entries.
     SORT lt_entries BY k v.
