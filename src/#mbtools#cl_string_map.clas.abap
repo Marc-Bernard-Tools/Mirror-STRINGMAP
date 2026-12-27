@@ -149,7 +149,6 @@ CLASS /mbtools/cl_string_map IMPLEMENTATION.
     mv_list_mode = iv_list_mode.
 
     IF iv_from IS NOT INITIAL.
-
       lo_type = cl_abap_typedescr=>describe_by_data( iv_from ).
 
       CASE lo_type->type_kind.
@@ -157,7 +156,6 @@ CLASS /mbtools/cl_string_map IMPLEMENTATION.
           me->from_struc( iv_from ).
 
         WHEN cl_abap_typedescr=>typekind_oref.
-
           TRY.
               lo_from ?= iv_from.
             CATCH cx_sy_move_cast_error.
@@ -249,7 +247,6 @@ CLASS /mbtools/cl_string_map IMPLEMENTATION.
     IF iv_string_params IS INITIAL.
       RETURN.
     ENDIF.
-
 
     SPLIT iv_string_params AT ',' INTO TABLE lt_lines.
 
@@ -466,13 +463,11 @@ CLASS /mbtools/cl_string_map IMPLEMENTATION.
       lcx_error=>raise( 'Wrong number of fields in target table (must be 2)' ).
     ENDIF.
 
-
     LOOP AT lo_stype->components ASSIGNING <c>.
       IF NOT ( <c>-type_kind = cl_abap_typedescr=>typekind_char OR <c>-type_kind = cl_abap_typedescr=>typekind_string ).
         lcx_error=>raise( 'Wrong type of fields in target table (must be char or string)' ).
       ENDIF.
     ENDLOOP.
-
 
     LOOP AT mt_entries ASSIGNING <entry>.
       APPEND INITIAL LINE TO ct_entries ASSIGNING <to>.
